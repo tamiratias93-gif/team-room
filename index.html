@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>חדר צוות</title>
   <base target="_top">
   <meta charset="utf-8">
@@ -479,6 +479,23 @@
       .uiInit();
   }
   loadKey(init);
+})();
+</script>
+<script>
+/* keyboard fix (22/12): keep the typing box above the phone keyboard */
+(function () {
+  var vv = window.visualViewport; if (!vv) return;
+  function fit() {
+    document.body.style.height = vv.height + 'px';
+    window.scrollTo(0, 0);
+    var t = document.getElementById('text');
+    if (t && document.activeElement === t) {
+      var m = document.querySelector('main'); if (m) m.scrollTop = m.scrollHeight;
+    }
+  }
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+  document.addEventListener('focusin', function () { setTimeout(fit, 300); });
+  fit();
 })();
 </script>
 </body>
