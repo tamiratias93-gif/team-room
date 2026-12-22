@@ -29,6 +29,8 @@
       border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer;
     }
     .room.active { background: var(--accent); color: #fff; }
+    .brand { width: 100%; display: flex; justify-content: center; padding: 2px 0 4px; }
+    .brand img { height: 34px; width: auto; display: block; }
     .net { width: 100%; font-size: 18px; color: #a33; min-height: 0; }
     .net:empty { display: none; }
     main { flex: 1; overflow-y: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
@@ -84,6 +86,7 @@
 </head>
 <body>
   <header>
+    <div class="brand"><img src="logo.png" alt="TA Studio" width="160" height="34"></div>
     <button type="button" class="room active" id="room-team" data-room="team">צוות</button>
     <button type="button" class="room" id="room-private" data-room="private">פרטי</button>
     <div class="net" id="net" role="status" aria-live="polite"></div>
