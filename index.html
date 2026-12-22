@@ -121,8 +121,10 @@
         var args = Array.prototype.slice.call(arguments);
         fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
           .then(function (r) { return r.json(); })
-          .then(function (d) { if (d && d.ok) { if (ok) ok(d.result); } else if (fail) fail(new Error((d && d.error) || 'error')); })
-          .catch(function (e) { if (fail) fail(e); });
+          .then(function (d) {
+            if (d && d.ok) { if (ok) setTimeout(function () { ok(d.result); }, 0); }
+            else if (fail) fail(new Error((d && d.error) || 'error'));
+          }, function (e) { if (fail) fail(e); });
       };
     });
     return o;
@@ -139,6 +141,7 @@
   'use strict';
 
   var POLL_MS = 10000;
+  var LABEL = { pending: 'ממתין', read: 'נקרא', answered: 'נענה' };
   var COLORS = { 'תמיר': '#0d47a1', "צ'יף": '#a63c00', "ג'יני": '#6a1b9a', 'הפנומן': '#1b5e20', 'מיוז': '#00695c' };
   var MODE = 'key';
   var KEY = '';
