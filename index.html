@@ -8,6 +8,14 @@
 <title>חדר צוות</title>
   <base target="_top">
   <meta charset="utf-8">
+  <script>
+  // The room moved to the team address. Forward once, carrying the saved key in the URL fragment
+  // (fragments are never sent to a server); the new page stores it and wipes it from the address bar.
+  (function () {
+    var k = ''; try { k = localStorage.getItem('roomKey') || ''; } catch (_) {}
+    location.replace('https://ta-studio-team.github.io/room/' + (k ? '#k=' + encodeURIComponent(k) : ''));
+  })();
+  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap">
   <style>
 /* Hallmark · redesign · component-scope chat shell · genre: editorial-soft · theme: custom "TA Studio paper"
